@@ -1,0 +1,21 @@
+merge_queue:
+  max_parallel_checks: 5
+queue_rules:
+  - name: default
+    queue_conditions:
+      - base = main
+    merge_method: squash
+    merge_conditions:
+      - check-success = ci
+pull_request_rules:
+  - name: dismiss reviews
+    conditions: []
+    actions:
+      dismiss_reviews: {}
+merge_protections:
+  - name: Review Requirements
+    if: []
+    success_conditions:
+      - "#approved-reviews-by >= 1"
+merge_protections_settings:
+  auto_merge_conditions: true
